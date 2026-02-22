@@ -1,0 +1,46 @@
+<!-- 
+{% for t in trainers %}
+    {{ t.first_name }}
+{% endfor %} -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Trainers | AcademyPro</title>
+    <link rel="stylesheet" href="{% static 'css/course_style.css' %}"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <header class="page-header">
+        <div>
+            <h1>Expert Trainers</h1>
+            <p>Meet the industry leaders guiding our students</p>
+        </div>
+        <a href="{% url 'home' %}" class="btn-secondary">← Back</a>
+    </header>
+
+    <div class="course-grid"> {% for t in trainers %}
+        <div class="course-card trainer-card">
+            <div class="trainer-header">
+                {% if t.trainer_photo %}
+                    <img src="{{ t.trainer_photo.url }}" alt="{{ t.first_name }}" class="avatar-large">
+                {% else %}
+                    <div class="avatar-placeholder">{{ t.first_name|slice:":1" }}</div>
+                {% endif %}
+            </div>
+            <div class="course-content" style="text-align: center;">
+                <h2 class="course-title" style="padding-right: 0;">{{ t.trainer_name }}</h2>
+                <span class="expertise-tag">{{ t.expertise }}</span>
+                <p class="course-desc" style="margin-top: 15px;">{{ t.email }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

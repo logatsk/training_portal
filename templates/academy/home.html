@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">🎓</span> Academy<strong>Pro</strong>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#">Dashboard</a></li>
+            <li><a href="{% url 'course_list' %}">Courses</a></li>
+            <li><a href="#">Trainers</a></li>
+            <li><a href="#">Students</a></li>
+            <li><a href="#">Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1>Overview</h1>
+            <div class="user-profile">
+                <span>Welcome, Admin</span>
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <a href="{% url 'course_list' %}" class="stat-card">
+                <div class="card-icon">📚</div>
+                <div class="card-info">
+                    <h3>Total Courses</h3>
+                    <p class="count">{{ total_courses }}</p>
+                </div>
+                <span class="view-all">View all →</span>
+            </a>
+
+            <a href="{% url 'trainer_list' %}" class="stat-card">
+                <div class="card-icon">👨‍🏫</div>
+                <div class="card-info">
+                    <h3>Total Trainers</h3>
+                    <p class="count">{{ total_trainers }}</p>
+                </div>
+                <span class="view-all">View all →</span>
+            </a>
+
+            <a href="{% url 'student_list' %}" class="stat-card">
+                <div class="card-icon">🎓</div>
+                <div class="card-info">
+                    <h3>Total Students</h3>
+                    <p class="count">{{ total_students }}</p>
+                </div>
+                <span class="view-all">View all →</span>
+            </a>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

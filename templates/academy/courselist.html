@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog | AcademyPro</title>
+    <link rel="stylesheet" href="{% static 'css/course_style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <header class="page-header">
+        <div>
+            <h1>Course Catalog</h1>
+            <p>Explore our professional training programs</p>
+        </div>
+        <a href="{% url 'home' %}" class="btn-secondary">← Back to Dashboard</a>
+    </header>
+
+    <div class="course-grid">
+        {% for c in courses %}
+        <div class="course-card">
+            <div class="course-badge">{{ c.duration_in_week }} Weeks</div>
+            <div class="course-content">
+                <h2 class="course-title">{{ c.name }}</h2>
+                <p class="course-desc">{{ c.description|truncatechars:80 }}</p>
+                
+                <div class="course-footer">
+                    {% if c.broucher %}
+                        <a href="{{ c.broucher.url }}" class="btn-download">
+                            <span>📄</span> Download Brochure
+                        </a>
+                    {% else %}
+                        <span class="no-file">No brochure available</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <p>No courses found. Add some in the admin panel!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

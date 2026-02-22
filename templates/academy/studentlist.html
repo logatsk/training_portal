@@ -1,0 +1,54 @@
+<!-- 
+{% for s in students %}
+    {{ s.first_name }}
+{% endfor %} -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Directory | AcademyPro</title>
+    <link rel="stylesheet" href="{% static 'css/course_style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <header class="page-header">
+        <h1>Student Directory</h1>
+        <div class="stats-mini">Total: {{ students.count }}</div>
+    </header>
+
+    <div class="table-container">
+        <table class="pro-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Trainer</th>
+                    <th>Status</th>
+                    <th>Courses</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td><strong>{{ s.student_name }}</strong></td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.trainer.trainer_name|default:"Unassigned" }}</td>
+                    <td>
+                        <span class="status-pill {% if s.is_active %}active{% else %}inactive{% endif %}">
+                            {{ s.is_active|yesno:"Active,Inactive" }}
+                        </span>
+                    </td>
+                    <td class="course-list-cell">{{ s.enrolled_courses }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
