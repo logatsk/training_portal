@@ -21,9 +21,10 @@ from . import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home,name='home'),
-    path('courses/', views.course_list, name='course_list'),
-    path('trainers/', views.trainer_list, name='trainer_list'),
-    path('students/', views.student_list, name='student_list'),
+     path('academy/', views.home,name='home'),
+    path('academy/courses/', views.course_list, name='course_list'),
+    path('academy/trainers/', views.trainer_list, name='trainer_list'),
+    path('academy/students/', views.student_list, name='student_list'),
     
 
 ]
